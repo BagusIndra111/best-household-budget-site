@@ -1,0 +1,224 @@
+/* DanaKeluarga — gaya situs. Hijau/teal (uang), tipografi sistem, tanpa font web. */
+:root {
+  --green: #0f766e;
+  --green-dark: #115e59;
+  --green-soft: #ccfbf1;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --card: #ffffff;
+  --bg: #f1f5f9;
+  --red: #dc2626;
+  --red-soft: #fef2f2;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Bilah atas */
+.topbar {
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+  padding: 14px 24px;
+  background: var(--green-dark); color: #fff;
+}
+.brand { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.brand:hover { text-decoration: none; }
+.brand-sub { font-size: 0.9rem; color: #99f6e4; }
+
+/* Tata letak */
+.layout { display: flex; align-items: flex-start; max-width: 1180px; margin: 0 auto; }
+.sidebar {
+  position: sticky; top: 0;
+  width: 200px; flex: 0 0 200px;
+  padding: 20px 12px;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.sidebar .nav-link, .bottomnav .nav-link {
+  display: block; padding: 10px 12px; border-radius: 8px;
+  color: var(--ink); font-weight: 600;
+}
+.sidebar .nav-link:hover, .bottomnav .nav-link:hover { background: #e2e8f0; text-decoration: none; }
+.sidebar .nav-link.active, .bottomnav .nav-link.active { background: var(--green); color: #fff; }
+.nav-note { font-size: 0.8rem; color: var(--muted); padding: 12px; line-height: 1.45; }
+.content { flex: 1; min-width: 0; padding: 20px 24px 32px; }
+.bottomnav { display: none; }
+.footer { max-width: 1180px; margin: 0 auto; padding: 8px 24px 28px; color: var(--muted); font-size: 0.85rem; }
+
+/* Judul halaman */
+.page-head { margin: 4px 0 18px; }
+.page-head h1 { margin: 0 0 4px; font-size: 1.7rem; letter-spacing: -0.02em; }
+.page-head p { margin: 0; color: var(--muted); }
+.section-title { font-size: 1.05rem; margin: 22px 0 10px; }
+.page-foot { color: var(--muted); font-size: 0.9rem; margin-top: 16px; }
+
+/* Kartu dan statistik */
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px 20px; margin-bottom: 18px;
+}
+.card h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.card h3 { margin: 0; font-size: 1rem; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+.stat .stat-label { display: block; color: var(--muted); font-size: 0.85rem; margin-bottom: 4px; }
+.stat-value { display: block; font-size: 1.45rem; letter-spacing: -0.02em; }
+.stat-note { display: block; color: var(--muted); font-size: 0.82rem; margin-top: 4px; }
+.income { color: var(--green); }
+.expense { color: var(--red); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.grid-2 .card { margin-bottom: 0; }
+.grid-2 + .grid-2 { margin-top: 18px; }
+.card-link { margin: 12px 0 0; }
+.card-link a { font-weight: 600; }
+
+/* Donat dan legenda */
+.donut { display: block; width: 210px; max-width: 100%; margin: 0 auto; }
+.donut-total { font-size: 15px; font-weight: 700; fill: var(--ink); }
+.donut-label { font-size: 10px; fill: var(--muted); }
+.legend { list-style: none; margin: 12px 0 0; padding: 0; }
+.legend li { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-top: 1px solid var(--line); font-size: 0.92rem; }
+.swatch { width: 12px; height: 12px; border-radius: 3px; flex: 0 0 12px; }
+.legend-name { flex: 1; }
+.legend-val { color: var(--muted); font-size: 0.85rem; }
+
+/* Batang anggaran */
+.bars { display: flex; flex-direction: column; gap: 12px; }
+.bar-row { font-size: 0.92rem; }
+.bar-head { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 4px; }
+.bar-head span:last-child { color: var(--muted); white-space: nowrap; }
+.bar-track { height: 10px; background: #e2e8f0; border-radius: 6px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 6px; }
+.bar-fill.over { background: var(--red) !important; }
+.over-text { color: var(--red); }
+
+/* Tabel */
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+.table th, .table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table th { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.table .num { text-align: right; white-space: nowrap; }
+.total-row td { border-top: 2px solid var(--ink); }
+
+/* Formulir dan tombol */
+.form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: end; }
+.form-grid label, .budget-form label, .goal-form label { display: block; font-size: 0.85rem; color: var(--muted); }
+input, select {
+  width: 100%; margin-top: 4px; padding: 9px 10px;
+  border: 1px solid #cbd5e1; border-radius: 8px; font: inherit; background: #fff; color: var(--ink);
+}
+input:focus, select:focus { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); }
+.btn {
+  display: inline-block; padding: 9px 16px; border-radius: 8px; cursor: pointer;
+  border: 1px solid #cbd5e1; background: #fff; color: var(--ink); font: inherit; font-weight: 600;
+}
+.btn:hover { background: #f8fafc; }
+.btn.primary { background: var(--green); border-color: var(--green); color: #fff; }
+.btn.primary:hover { background: var(--green-dark); }
+.btn.ghost { background: transparent; }
+.btn.danger { color: var(--red); border-color: #fecaca; }
+.btn.small { padding: 5px 10px; font-size: 0.85rem; }
+.hint { color: var(--muted); font-size: 0.85rem; }
+.empty { color: var(--muted); padding: 12px 0; }
+.filter-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto auto; gap: 10px; align-items: end; margin-bottom: 14px; }
+
+/* Peringatan */
+.alert {
+  background: var(--red-soft); border: 1px solid #fecaca; color: #7f1d1d;
+  border-radius: var(--radius); padding: 12px 16px; margin-bottom: 18px; font-size: 0.95rem;
+}
+
+/* Anggaran */
+.grid-budget { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.budget-card { margin-bottom: 0; }
+.budget-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.budget-pct { font-weight: 700; }
+.budget-nums { margin: 8px 0 12px; font-size: 0.92rem; color: var(--muted); }
+.budget-form { display: flex; gap: 8px; align-items: end; }
+.budget-form label { flex: 1; }
+
+/* Tagihan */
+.bill-card { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.bill-card.paid { opacity: 0.75; }
+.bill-main p { margin: 2px 0; color: var(--muted); font-size: 0.92rem; }
+.bill-meta { font-size: 0.85rem; }
+.bill-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.bill-side strong { font-size: 1.1rem; }
+.pill {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  background: var(--amber-soft); color: var(--amber); font-size: 0.82rem; font-weight: 700;
+}
+.pill.paid { background: var(--green-soft); color: var(--green-dark); }
+.pill.soon { background: var(--red-soft); color: var(--red); }
+.bill-mini { list-style: none; margin: 0; padding: 0; }
+.bill-mini li {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px 0; border-top: 1px solid var(--line);
+}
+.bill-mini li:first-child { border-top: none; }
+.bill-mini li div { display: flex; flex-direction: column; }
+.bill-mini li span { color: var(--muted); font-size: 0.88rem; }
+
+/* Tabungan */
+.grid-goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.goal-card { margin-bottom: 0; }
+.goal-head { display: flex; justify-content: space-between; align-items: baseline; }
+.goal-pct { font-weight: 800; font-size: 1.1rem; color: var(--green); }
+.goal-detail { color: var(--muted); font-size: 0.9rem; margin: 4px 0 8px; }
+.ring-wrap { display: flex; justify-content: center; }
+.ring { width: 130px; height: 130px; }
+.ring-pct { font-size: 20px; font-weight: 800; fill: var(--ink); }
+.goal-nums { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 8px 0 12px; }
+.goal-form { display: flex; gap: 8px; align-items: end; }
+.goal-form label { flex: 1; }
+
+/* Laporan */
+.compare-chart { width: 100%; height: auto; }
+.chart-label { font-size: 11px; fill: var(--muted); }
+.chart-key { color: var(--muted); font-size: 0.88rem; margin: 8px 0 0; }
+.key-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+
+/* Toast */
+.toast {
+  position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%);
+  background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px;
+  font-size: 0.92rem; max-width: 92vw; text-align: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+}
+.toast:not(:empty) { opacity: 1; }
+
+/* Ponsel */
+@media (max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .grid-2, .grid-budget { grid-template-columns: 1fr; }
+  .grid-goals { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr 1fr; }
+  .filter-row { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .sidebar { display: none; }
+  .content { padding: 16px 16px 96px; }
+  .topbar { padding: 12px 16px; }
+  .brand-sub { display: none; }
+  .cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-value { font-size: 1.15rem; }
+  .form-grid { grid-template-columns: 1fr; }
+  .filter-row { grid-template-columns: 1fr; }
+  .bottomnav {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    background: #fff; border-top: 1px solid var(--line); padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+  }
+  .bottomnav .nav-link { text-align: center; font-size: 0.85rem; padding: 8px 4px; }
+  .bill-side { align-items: flex-start; }
+  .footer { padding-bottom: 90px; }
+}

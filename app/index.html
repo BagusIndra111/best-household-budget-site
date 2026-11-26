@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DanaKeluarga — Anggaran Rumah Tangga</title>
+<meta name="description" content="DanaKeluarga: perencana anggaran rumah tangga Keluarga Pratama, Jakarta. Dasbor, transaksi, anggaran, tagihan, tabungan, dan laporan — semua tersimpan di peramban, tanpa jaringan.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">DanaKeluarga</a>
+  <span class="brand-sub">Anggaran rumah tangga · Keluarga Pratama, Jakarta</span>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="Navigasi utama">
+    <a class="nav-link" href="#/">Dasbor</a>
+    <a class="nav-link" href="#/transaksi">Transaksi</a>
+    <a class="nav-link" href="#/anggaran">Anggaran</a>
+    <a class="nav-link" href="#/tagihan">Tagihan</a>
+    <a class="nav-link" href="#/tabungan">Tabungan</a>
+    <a class="nav-link" href="#/laporan">Laporan</a>
+    <p class="nav-note">Periode aktif: November 2026. Semua perubahan tersimpan otomatis di peramban ini.</p>
+  </nav>
+  <main id="app" class="content" aria-live="polite"></main>
+</div>
+<nav class="bottomnav" aria-label="Navigasi bawah">
+  <a class="nav-link" href="#/">Dasbor</a>
+  <a class="nav-link" href="#/transaksi">Transaksi</a>
+  <a class="nav-link" href="#/anggaran">Anggaran</a>
+  <a class="nav-link" href="#/tagihan">Tagihan</a>
+  <a class="nav-link" href="#/tabungan">Tabungan</a>
+  <a class="nav-link" href="#/laporan">Laporan</a>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<footer class="footer">
+  <p>DanaKeluarga — situs statis: semua data dan gambar berasal dari berkasnya sendiri, tanpa permintaan jaringan. Dibangun untuk make.fun.</p>
+</footer>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="views.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
